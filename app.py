@@ -440,10 +440,40 @@ def load_chat(session_id, session_data):
 
 
 
+# ── Sidebar Configuration ──────────────────────────────────────────
+with st.sidebar:
+    st.markdown("""
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+        <h2 style="margin: 0; font-size: 1.5rem;">⚙️ Configuration</h2>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.session_state.youtube_url = st.text_input(
+        "VIDEO URL", 
+        placeholder="https://youtube.com/watch?v=...",
+        value=st.session_state.youtube_url
+    )
+    
+    if st.button("🚀 Process Video", use_container_width=True, type="primary"):
+        st.session_state.trigger_process = True
+    
+    st.markdown("---")
+    
+    st.session_state.response_language = st.selectbox(
+        "🌐 Response Language",
+        ["English", "Spanish", "French", "German", "Hindi", "Japanese", "Chinese"],
+        index=0
+    )
+    
+    st.markdown("---")
+    if st.button("🗑️ Clear Chat History", use_container_width=True):
+        start_new_chat()
+        st.rerun()
+
 # ── Hero Banner ──────────────────────────────────────────────────────
 st.markdown("""
 <div class="hero-banner">
-    <h1> ScribeTube AI</h1>
+    <h1>🎬 ScribeTube AI</h1>
     <p>Intelligent video analysis - Powered by Gemini AI</p>
 </div>
 """, unsafe_allow_html=True)
