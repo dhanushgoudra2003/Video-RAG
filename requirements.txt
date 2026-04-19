@@ -1,0 +1,8 @@
+streamlit
+google-genai
+youtube-transcript-api
+chromadb
+python-docx
+fpdf2
+google-generativeai
+pytube
